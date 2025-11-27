@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Main Samay Hoon - I Am Time</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      text-align: center;
+      padding-top: 100px;
+      background: #000;
+      color: #0f0;
+      margin: 0;
+      min-height: 100vh;
+    }
+    h1 {
+      font-size: 48px;
+      margin-bottom: 30px;
+      color: #0f0;
+    }
+    #clock {
+      font-size: 90px;
+      font-weight: bold;
+      letter-spacing: 5px;
+      margin: 20px;
+    }
+    #date {
+      font-size: 40px;
+      margin-top: 20px;
+      color: #0f9;
+    }
+  </style>
+</head>
+<body>
+
+  <h1>Main Samay Hoon</h1>
+  <p style="font-size:28px; color:#0f9;">I Am Time</p>
+
+  <div id="clock">00:00:00</div>
+  <div id="date">Loading...</div>
+
+  <script>
+    function tick() {
+      const now = new Date();
+
+      // Live Clock (24-hour)
+      document.getElementById("clock").innerText = now.toLocaleTimeString();
+
+      // Full Date
+      document.getElementById("date").innerText = now.toLocaleDateString('en-US', {
+        weekday: 'long',
+        year: 'numeric',
+        month: 'long',
+        day: 'numeric'
+      });
+    }
+
+    tick();
+    setInterval(tick, 1000);
+  </script>
+
+</body>
+</html>
